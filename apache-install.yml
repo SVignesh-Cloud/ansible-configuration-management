@@ -1,0 +1,28 @@
+---
+- name: Configure Web Servers
+  hosts: webservers
+  become: yes
+
+  tasks:
+
+    - name: Install Apache
+      dnf:
+        name: httpd
+        state: present
+
+    - name: Start Apache
+      service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Deploy Website
+      copy:
+        content: |
+          <html>
+          <body>
+          <h1>Ansible Deployment Success</h1>
+          <h2>Created by Vignesh</h2>
+          </body>
+          </html>
+        dest: /var/www/html/index.html

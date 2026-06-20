@@ -1,0 +1,6 @@
+[webservers]
+172.31.15.219
+172.31.13.19
+
+[webservers:vars]
+ansible_user=ec2-user
